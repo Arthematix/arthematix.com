@@ -5,6 +5,7 @@
   const root = document.documentElement;
   const app = document.getElementById('app');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const phone = matchMedia('(max-width: 820px)');
   const EASE = 'cubic-bezier(.7, 0, .15, 1)';
   const MOVE = 1200;
   let here = location.pathname;
@@ -22,6 +23,7 @@
     const parts = [...stage.querySelectorAll('[data-step]')];
     const links = [...stage.querySelectorAll('[data-go]')];
     const products = stage.querySelector('.products');
+    const tabs = [...app.querySelectorAll('.side nav a')];
 
     const show = now => {
       stage.dataset.now = now;
@@ -34,6 +36,11 @@
       }
       for (const a of links) {
         if (+a.dataset.go === now) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      }
+      const tab = now === steps.length - 1 ? '#mission' : now ? '#products' : null;
+      for (const a of tabs) {
+        if (a.hash && a.hash === tab) a.setAttribute('aria-current', 'true');
         else a.removeAttribute('aria-current');
       }
     };
@@ -126,6 +133,8 @@
     }
     // Let everything else go.
     const kept = [...was.values()].map(w => w.el);
+    // On phones the links in the bottom bar are the same on every page, so they stay put.
+    if (phone.matches) kept.push(...app.querySelectorAll('.side nav, .bar nav'));
     const leave = [];
     (function walk(node) {
       for (const el of node.children) {
