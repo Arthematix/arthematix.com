@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://arthematix.com/sitemap.xml
