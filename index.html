@@ -19,24 +19,25 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/img/phone-now.webp" as="image">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v=1ed637ff">
 <script>document.documentElement.classList.add('js')</script>
-<script src="/assets/site.js" defer></script>
+<script src="/assets/site.js?v=ab5031f3" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div id="app">
-<header class="side" data-shell="side">
+<div class="home">
+<div class="screen">
+<header class="side">
 <a class="brand" href="/" aria-label="Arthematix home"><svg viewBox="0 0 84 84" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path class="box" style="--i:0" d="M0 0h40v40H0zM10 10v20h20V10z"/><path class="box" style="--i:1" d="M44 0h40v40H44zM54 10v20h20V10z"/><path class="up" style="--i:2" d="M0 44h10v40H0z"/><path class="up" style="--i:3" d="M15 44h10v40H15z"/><path class="up" style="--i:4" d="M30 44h10v40H30z"/><path class="across" style="--i:5" d="M44 44h40v10H44z"/><path class="across" style="--i:6" d="M44 59h40v10H44z"/><path class="across" style="--i:7" d="M44 74h40v10H44z"/></svg><span>arthematix</span></a>
-<nav aria-label="Main"><a href="/#products">Products</a><a href="/mission/">Mission</a><a class="support" href="/support/">Support</a></nav>
+<nav aria-label="Main"><a href="/#products">Products</a><a href="/#mission">Mission</a><a class="support" href="/support/">Support</a></nav>
 </header>
-<main id="main" tabindex="-1">
-<div class="stage" data-now="0">
+<main id="main" class="stage" data-now="0" tabindex="-1">
 <section class="intro" data-step="0">
 <h1>Designing a better day</h1>
 <p>We make products for people. No exploiting, no lying, no selling your data. Just things you can use in your day-to-day life.</p>
 </section>
-<section class="products" aria-label="Products">
+<section class="products" aria-label="Products and mission">
 <ol class="index"><li><a href="#products" data-go="1" aria-label="Youvia App">01</a></li><li><a href="#video" data-go="2" aria-label="Video">02</a></li><li><a href="#conversation" data-go="3" aria-label="Conversation">03</a></li><li><a href="#creative-tools" data-go="4" aria-label="Creative tools">04</a></li><li><a href="#next" data-go="5" aria-label="Not decided yet">05</a></li></ol>
 <div class="items">
 <article class="item" data-step="1"><h2>Youvia App</h2><p class="tag">Live more of the life you want</p><p class="text">Youvia starts with a short conversation about your life today, then suggests directions that fit your answers.</p><a class="go" href="/youvia/" aria-label="Explore Youvia"><svg class="arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg>Explore</a></article>
@@ -44,17 +45,23 @@
 <article class="item" data-step="3"><h2>Conversation</h2><p class="tag">Talk without the noise</p><p class="text">A place to talk that doesn’t profit from arguments.</p><span class="later">Future direction</span></article>
 <article class="item" data-step="4"><h2>Creative tools</h2><p class="tag">Make things that stay yours</p><p class="text">Tools for making things, where your work belongs to you.</p><span class="later">Future direction</span></article>
 <article class="item" data-step="5"><h2>Not decided yet</h2><p class="tag">One more idea to come</p><p class="text">We’ll add it here when we’re sure it’s worth making.</p><span class="later">Future direction</span></article>
+<article class="item" data-step="6"><h2>Mission</h2><p class="tag">Technology should leave you better off</p><p class="text">Much of what we use every day was built to hold our attention. We think people deserve better, so we’re making it.</p><a class="go" href="/mission/"><svg class="arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg>Learn about our mission</a></article>
 </div>
 <div class="panel">
 <div class="ground" data-morph="ground"></div>
 <div class="piece" data-step="2"><svg class="art" viewBox="0 0 40 40" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path class="box" style="--i:0" d="M0 0h40v40H0zM10 10v20h20V10z"/></svg></div><div class="piece" data-step="3"><svg class="art" viewBox="44 44 40 40" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path class="across" style="--i:0" d="M44 44h40v10H44z"/><path class="across" style="--i:1" d="M44 59h40v10H44z"/><path class="across" style="--i:2" d="M44 74h40v10H44z"/></svg></div><div class="piece" data-step="4"><svg class="art" viewBox="0 44 40 40" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path class="up" style="--i:0" d="M0 44h10v40H0z"/><path class="up" style="--i:1" d="M15 44h10v40H15z"/><path class="up" style="--i:2" d="M30 44h10v40H30z"/></svg></div><div class="piece" data-step="5"><svg class="art" viewBox="0 0 84 84" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path class="box" style="--i:0" d="M0 0h40v40H0zM10 10v20h20V10z"/><path class="box" style="--i:1" d="M44 0h40v40H44zM54 10v20h20V10z"/><path class="up" style="--i:2" d="M0 44h10v40H0z"/><path class="up" style="--i:3" d="M15 44h10v40H15z"/><path class="up" style="--i:4" d="M30 44h10v40H30z"/><path class="across" style="--i:5" d="M44 44h40v10H44z"/><path class="across" style="--i:6" d="M44 59h40v10H44z"/><path class="across" style="--i:7" d="M44 74h40v10H44z"/></svg></div>
+<div class="piece" data-step="6"><div class="photo" data-morph="photo"><img src="/assets/img/walking.webp" alt="Someone walking a forest path at sunrise" width="670" height="780" decoding="async"></div></div>
 <div class="piece" data-step="1"><div class="phone" data-morph="phone"><img src="/assets/img/phone-now.webp" alt="Youvia on iPhone, suggesting five minutes of breathing exercises" width="900" height="1840" decoding="async"></div></div>
 </div>
 </section>
-</div>
-<div class="steps" aria-hidden="true"><i id="start"></i><i id="products"></i><i id="video"></i><i id="conversation"></i><i id="creative-tools"></i><i id="next"></i></div>
 </main>
-<footer class="foot" data-shell="foot"><nav aria-label="Legal"><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Use</a><a href="/refunds/">Sales &amp; Refunds</a><a href="/legal/">Legal</a></nav><p>Copyright © 2026 Arthematix Inc. All rights reserved.</p></footer>
+</div>
+<div class="steps" aria-hidden="true"><i id="start"></i><i id="products"></i><i id="video"></i><i id="conversation"></i><i id="creative-tools"></i><i id="next"></i><i id="mission"></i></div>
+</div>
+<footer class="foot">
+<nav class="pages" aria-label="Pages"><a href="/" aria-current="page">Home</a><a href="/#products">Products</a><a href="/youvia/">Youvia</a><a href="/mission/">Mission</a><a href="/support/">Support</a></nav>
+<div class="last"><nav aria-label="Legal"><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Use</a><a href="/refunds/">Sales &amp; Refunds</a><a href="/legal/">Legal</a></nav><p>Copyright © 2026 Arthematix Inc. All rights reserved.</p></div>
+</footer>
 </div>
 </body>
 </html>

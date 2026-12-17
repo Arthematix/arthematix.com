@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="is-read">
+<html lang="en" class="is-page">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -18,33 +18,38 @@
 <link rel="icon" href="/favicon.png" sizes="64x64">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v=1ed637ff">
 <script>document.documentElement.classList.add('js')</script>
-<script src="/assets/site.js" defer></script>
+<script src="/assets/site.js?v=ab5031f3" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div id="app">
-<header class="side" data-shell="side">
-<a class="brand" href="/" aria-label="Arthematix home"><svg viewBox="0 0 84 84" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path class="box" style="--i:0" d="M0 0h40v40H0zM10 10v20h20V10z"/><path class="box" style="--i:1" d="M44 0h40v40H44zM54 10v20h20V10z"/><path class="up" style="--i:2" d="M0 44h10v40H0z"/><path class="up" style="--i:3" d="M15 44h10v40H15z"/><path class="up" style="--i:4" d="M30 44h10v40H30z"/><path class="across" style="--i:5" d="M44 44h40v10H44z"/><path class="across" style="--i:6" d="M44 59h40v10H44z"/><path class="across" style="--i:7" d="M44 74h40v10H44z"/></svg><span>arthematix</span></a>
-<nav aria-label="Main"><a href="/#products">Products</a><a href="/mission/">Mission</a><a class="support" href="/support/" aria-current="page">Support</a></nav>
-</header>
-<main id="main" class="read" tabindex="-1">
-<h1 data-in>How can we help?</h1>
-<p class="gap" data-in style="--i:1">Write to us with a question, a problem or an idea.</p>
-<div class="list first">
-<section data-in style="--i:2"><h2>Youvia</h2><p>Questions about the app, your plan or your Apple Watch.</p><a class="mail" href="mailto:support@youvia.app">support@youvia.app</a></section>
-<section data-in style="--i:3"><h2>Everything else</h2><p>Arthematix, this website, or something you’d like us to make.</p><a class="mail" href="mailto:support@arthematix.com">support@arthematix.com</a></section>
+<header class="top">
+<a class="back" href="/" data-back data-in><svg class="arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg>Back</a>
+<div class="name">
+<h1 data-in style="--i:1">Support</h1>
+<p data-in style="--i:2">Questions, problems and ideas are all welcome</p>
 </div>
-<section class="faq" data-in style="--i:4" aria-labelledby="faq"><h2 id="faq">Common questions</h2>
-<details name="faq"><summary>When can I get Youvia?</summary><p>Youvia is on its way to the App Store for iPhone and Apple Watch. We’ll link to it from this website when it’s ready.</p></details>
-<details name="faq"><summary>Do I need an account?</summary><p>No. Youvia has no accounts. You open the app and begin.</p></details>
-<details name="faq"><summary>What data do you have about me?</summary><p>From Youvia, none. It keeps everything on your devices. If you write to us, we have your message and email address, and use them only to answer.</p></details>
-<details name="faq"><summary>Does this website track me?</summary><p>No. It has no cookies, no analytics and no ads. The only script here runs the animations, and it sends nothing about you.</p></details>
-<details name="faq"><summary>What are you making next?</summary><p>We’re exploring video, conversation and creative tools. When something is ready to show, it will appear here first.</p></details>
+</header>
+<main id="main" tabindex="-1">
+<section class="scene">
+<div class="note">
+<h2 data-in style="--i:2">How can we help?</h2>
+<p data-in style="--i:3">Choose the address that fits and write to us in your own words.</p>
+</div>
+<div class="panel"><div class="ground" data-morph="ground"></div>
+<div class="contacts">
+<section data-in style="--i:4"><h2>Youvia</h2><p>Questions about the app, your plan or your Apple Watch.</p><a class="mail" href="mailto:support@youvia.app">support@youvia.app</a></section>
+<section data-in style="--i:5"><h2>Everything else</h2><p>Arthematix, this website, or something you’d like us to make.</p><a class="mail" href="mailto:support@arthematix.com">support@arthematix.com</a></section>
+</div>
+</div>
 </section>
 </main>
-<footer class="foot" data-shell="foot"><nav aria-label="Legal"><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Use</a><a href="/refunds/">Sales &amp; Refunds</a><a href="/legal/">Legal</a></nav><p>Copyright © 2026 Arthematix Inc. All rights reserved.</p></footer>
+<footer class="foot">
+<nav class="pages" aria-label="Pages"><a href="/">Home</a><a href="/#products">Products</a><a href="/youvia/">Youvia</a><a href="/mission/">Mission</a><a href="/support/" aria-current="page">Support</a></nav>
+<div class="last"><nav aria-label="Legal"><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Use</a><a href="/refunds/">Sales &amp; Refunds</a><a href="/legal/">Legal</a></nav><p>Copyright © 2026 Arthematix Inc. All rights reserved.</p></div>
+</footer>
 </div>
 </body>
 </html>

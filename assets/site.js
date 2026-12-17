@@ -83,37 +83,53 @@
     return r.width && r.bottom > 0 && r.top < innerHeight ? r : null;
   };
 
-  async function go(url, { push = true, y = null } = {}) {
+  // A normal page load. On Back and Forward the address has already changed.
+  const leaveFor = (url, push) => push ? location.assign(url.href) : location.reload();
+
+  // Keep our place on this page for when someone comes back to it.
+  const remember = () => history.replaceState({ ...history.state, y: scrollY, step: +(app.querySelector('.stage')?.dataset.now ?? 0) }, '');
+
+  async function go(url, { push = true, at = null } = {}) {
     const mine = ++turn;
     let html;
     try {
       html = await load(url.pathname);
     } catch {
-      location.href = url.href;
+      leaveFor(url, push);
       return;
     }
     if (mine !== turn) return;
 
     const next = new DOMParser().parseFromString(html, 'text/html');
     const fresh = next.getElementById('app');
+    // The site was updated while this tab was open: load the page in full to get the new files.
+    const files = d => [...d.querySelectorAll('link[rel=stylesheet], script[src]')].map(e => e.getAttribute('href') || e.getAttribute('src')).join();
+    if (files(next) !== files(document)) {
+      leaveFor(url, push);
+      return;
+    }
     const motion = !calm.matches && !document.hidden;
-    if (push) history.replaceState({ y: scrollY }, '');
+    if (push) remember();
+
+    // Home opens at one of its sections. Which one?
+    const step = at?.step ?? Math.max(0, [...fresh.querySelectorAll('.steps i')].findIndex(i => i.id === url.hash.slice(1)));
+    const twin = key => {
+      const el = fresh.querySelector(`[data-morph="${key}"]`), part = el?.closest('[data-step]');
+      return !part || +part.dataset.step === step ? el : null;
+    };
 
     // Which pieces carry over from this page to the next one?
     const was = new Map();
     for (const el of app.querySelectorAll('[data-morph]')) {
       const key = el.dataset.morph, r = seen(el);
-      if (r && motion && fresh.querySelector(`[data-morph="${key}"]`) && !el.closest('[data-step]:not(.on)') && !el.closest('[inert]')) was.set(key, { el, r });
+      if (r && motion && twin(key) && !el.closest('[data-step]:not(.on)') && !el.closest('[inert]')) was.set(key, { el, r });
     }
-    // The side column and the legal links stay put when both pages have them.
-    const stay = [...app.querySelectorAll('[data-shell]')].filter(el => fresh.querySelector(`[data-shell="${el.dataset.shell}"]`));
-
     // Let everything else go.
     const kept = [...was.values()].map(w => w.el);
     const leave = [];
     (function walk(node) {
       for (const el of node.children) {
-        if (kept.includes(el) || stay.includes(el)) continue;
+        if (kept.includes(el)) continue;
         if (kept.some(k => el.contains(k))) walk(el);
         else leave.push(el);
       }
@@ -126,21 +142,12 @@
     for (const w of was.values()) w.r = w.el.getBoundingClientRect();
 
     cleanup();
-    if (push) history.pushState({}, '', url);
+    if (push) history.pushState({ depth: (history.state?.depth || 0) + 1 }, '', url);
     here = url.pathname;
     document.title = next.title;
     const canonical = document.querySelector('link[rel=canonical]'), target = next.querySelector('link[rel=canonical]');
     if (canonical && target) canonical.href = target.href;
 
-    for (const shell of stay) {
-      const twin = fresh.querySelector(`[data-shell="${shell.dataset.shell}"]`);
-      const links = twin.querySelectorAll('nav a');
-      shell.querySelectorAll('nav a').forEach((a, i) => {
-        if (links[i].hasAttribute('aria-current')) a.setAttribute('aria-current', 'page');
-        else a.removeAttribute('aria-current');
-      });
-      twin.replaceWith(shell);
-    }
     // Reuse the picture that is already on screen, so it never blinks.
     for (const [key, w] of was) {
       const spot = fresh.querySelector(`[data-morph="${key}"]`), picture = w.el.querySelector('img');
@@ -150,7 +157,7 @@
     app.replaceChildren(...fresh.childNodes);
 
     const spot = url.hash && document.getElementById(url.hash.slice(1));
-    jump(y ?? (spot ? spot.getBoundingClientRect().top + scrollY : 0));
+    jump(at?.y ?? (spot ? spot.getBoundingClientRect().top + scrollY : 0));
     setUp(false);
 
     const moves = [];
@@ -184,6 +191,11 @@
     const a = e.target.closest('a');
     if (!ours(a) || a.classList.contains('skip')) return;
     e.preventDefault();
+    // Back goes to the page they came from. Its own link is only for people who landed here directly.
+    if (a.hasAttribute('data-back') && history.state?.depth) {
+      history.back();
+      return;
+    }
     const url = new URL(a.href);
     if (url.pathname === here) within(url);
     else go(url);
@@ -197,14 +209,18 @@
   addEventListener('popstate', e => {
     const url = new URL(location.href);
     if (url.pathname === here) within(url);
-    else go(url, { push: false, y: e.state?.y ?? null });
+    else go(url, { push: false, at: e.state });
   });
 
   history.scrollRestoration = 'manual';
+  if (history.state?.depth == null) {
+    const fromHere = history.length > 1 && document.referrer.startsWith(location.origin + '/');
+    history.replaceState({ ...history.state, depth: fromHere ? 1 : 0 }, '');
+  }
   const spot = location.hash && document.getElementById(location.hash.slice(1));
   if (history.state?.y != null) jump(history.state.y);
   else if (spot) jump(spot.getBoundingClientRect().top + scrollY);
   setUp(true);
-  addEventListener('pagehide', () => history.replaceState({ y: scrollY }, ''));
+  addEventListener('pagehide', remember);
   (window.requestIdleCallback || setTimeout)(() => { if (here === '/') load('/youvia/').catch(() => {}); else load('/').catch(() => {}); });
 })();

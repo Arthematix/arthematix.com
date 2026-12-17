@@ -19,15 +19,15 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/img/phone-now.webp" as="image">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v=1ed637ff">
 <script>document.documentElement.classList.add('js')</script>
-<script src="/assets/site.js" defer></script>
+<script src="/assets/site.js?v=ab5031f3" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div id="app">
-<header class="top" data-shell="top">
-<a class="back" href="/#products" data-in><svg class="arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg>Home</a>
+<header class="top">
+<a class="back" href="/#products" data-back data-in><svg class="arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg>Back</a>
 <div class="name">
 <h1 data-in style="--i:1">Youvia App</h1>
 <p data-in style="--i:2">Live more of the life you want</p>
@@ -48,7 +48,10 @@
 <div class="panel"><div class="ground" data-morph="ground"></div><div class="phone" data-morph="phone"><img src="/assets/img/phone-now.webp" alt="Youvia on iPhone, suggesting five minutes of breathing exercises" width="900" height="1840" decoding="async"></div></div>
 </section>
 </main>
-<footer class="foot"><nav aria-label="Legal"><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Use</a><a href="/refunds/">Sales &amp; Refunds</a><a href="/legal/">Legal</a></nav><p>Copyright © 2026 Arthematix Inc. All rights reserved.</p></footer>
+<footer class="foot">
+<nav class="pages" aria-label="Pages"><a href="/">Home</a><a href="/#products">Products</a><a href="/youvia/" aria-current="page">Youvia</a><a href="/mission/">Mission</a><a href="/support/">Support</a></nav>
+<div class="last"><nav aria-label="Legal"><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Use</a><a href="/refunds/">Sales &amp; Refunds</a><a href="/legal/">Legal</a></nav><p>Copyright © 2026 Arthematix Inc. All rights reserved.</p></div>
+</footer>
 </div>
 </body>
 </html>

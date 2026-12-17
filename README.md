@@ -9,11 +9,14 @@ The Arthematix website. Plain HTML, CSS and one small script, with no build step
 - `assets/site.js`: moves between pages without reloading. The site also works without it.
 - `assets/mark.svg`: the logo mark
 
-The side column and the legal links are repeated in every page, so change them everywhere. Elements with the same `data-morph` value on two pages turn into each other when you move between them.
+The footer is repeated in every page, so change it everywhere. Every page except home starts with the same title area: Back on the left, the page title in the centre. Elements with the same `data-morph` value on two pages turn into each other when you move between them.
 
 ## Rules
 
 - Everything you can click or tap is at least 44 by 44 pixels, and no two targets overlap.
+- After changing `site.css` or `site.js`, run `sh version.sh` before publishing, so visitors get the new files straight away.
+- Back returns to the page the visitor came from. Its own link is only used when they landed there directly.
+- The logo never fades or changes on hover. Only the cursor does.
 - On every product page, the link to the product's own website opens in a new window and shows the new window icon, as in `youvia/`. Links within this site keep the plain arrow.
 
 Preview locally with `python3 -m http.server 4180`.

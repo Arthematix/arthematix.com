@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="is-read">
+<html lang="en" class="is-page">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -18,20 +18,21 @@
 <link rel="icon" href="/favicon.png" sizes="64x64">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v=1ed637ff">
 <script>document.documentElement.classList.add('js')</script>
-<script src="/assets/site.js" defer></script>
+<script src="/assets/site.js?v=ab5031f3" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div id="app">
-<header class="side" data-shell="side">
-<a class="brand" href="/" aria-label="Arthematix home"><svg viewBox="0 0 84 84" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path class="box" style="--i:0" d="M0 0h40v40H0zM10 10v20h20V10z"/><path class="box" style="--i:1" d="M44 0h40v40H44zM54 10v20h20V10z"/><path class="up" style="--i:2" d="M0 44h10v40H0z"/><path class="up" style="--i:3" d="M15 44h10v40H15z"/><path class="up" style="--i:4" d="M30 44h10v40H30z"/><path class="across" style="--i:5" d="M44 44h40v10H44z"/><path class="across" style="--i:6" d="M44 59h40v10H44z"/><path class="across" style="--i:7" d="M44 74h40v10H44z"/></svg><span>arthematix</span></a>
-<nav aria-label="Main"><a href="/#products">Products</a><a href="/mission/">Mission</a><a class="support" href="/support/">Support</a></nav>
+<header class="top">
+<a class="back" href="/" data-back data-in><svg class="arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg>Back</a>
+<div class="name">
+<h1 data-in style="--i:1">Privacy Policy</h1>
+<p data-in style="--i:2">Last updated 17 December 2026</p>
+</div>
 </header>
-<main id="main" class="read" tabindex="-1">
-<h1 data-in>Privacy Policy</h1>
-<p class="gap" data-in style="--i:1">Last updated 17 December 2026</p>
+<main id="main" tabindex="-1">
 <article class="doc" data-in style="--i:2">
 <h2>The short version</h2>
 <p>This website doesn’t collect information about you. It has no cookies, no analytics and no ads, and it loads nothing from other companies’ services. One small script runs the animations between pages. It sends nothing about you.</p>
@@ -45,7 +46,10 @@
 <p>If this policy changes, we’ll update this page and its date. Questions go to <a href="mailto:support@arthematix.com">support@arthematix.com</a>.</p>
 </article>
 </main>
-<footer class="foot" data-shell="foot"><nav aria-label="Legal"><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Use</a><a href="/refunds/">Sales &amp; Refunds</a><a href="/legal/">Legal</a></nav><p>Copyright © 2026 Arthematix Inc. All rights reserved.</p></footer>
+<footer class="foot">
+<nav class="pages" aria-label="Pages"><a href="/">Home</a><a href="/#products">Products</a><a href="/youvia/">Youvia</a><a href="/mission/">Mission</a><a href="/support/">Support</a></nav>
+<div class="last"><nav aria-label="Legal"><a href="/privacy/" aria-current="page">Privacy Policy</a><a href="/terms/">Terms of Use</a><a href="/refunds/">Sales &amp; Refunds</a><a href="/legal/">Legal</a></nav><p>Copyright © 2026 Arthematix Inc. All rights reserved.</p></div>
+</footer>
 </div>
 </body>
 </html>
