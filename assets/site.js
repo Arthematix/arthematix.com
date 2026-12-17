@@ -105,15 +105,15 @@
       const key = el.dataset.morph, r = seen(el);
       if (r && motion && fresh.querySelector(`[data-morph="${key}"]`) && !el.closest('[data-step]:not(.on)') && !el.closest('[inert]')) was.set(key, { el, r });
     }
-    const shell = app.querySelector('[data-shell]');
-    const sameShell = shell.dataset.shell === fresh.querySelector('[data-shell]').dataset.shell;
+    // The side column and the legal links stay put when both pages have them.
+    const stay = [...app.querySelectorAll('[data-shell]')].filter(el => fresh.querySelector(`[data-shell="${el.dataset.shell}"]`));
 
     // Let everything else go.
     const kept = [...was.values()].map(w => w.el);
     const leave = [];
     (function walk(node) {
       for (const el of node.children) {
-        if (kept.includes(el) || (sameShell && el === shell)) continue;
+        if (kept.includes(el) || stay.includes(el)) continue;
         if (kept.some(k => el.contains(k))) walk(el);
         else leave.push(el);
       }
@@ -132,13 +132,14 @@
     const canonical = document.querySelector('link[rel=canonical]'), target = next.querySelector('link[rel=canonical]');
     if (canonical && target) canonical.href = target.href;
 
-    if (sameShell) {
-      const links = fresh.querySelectorAll('[data-shell] nav a');
+    for (const shell of stay) {
+      const twin = fresh.querySelector(`[data-shell="${shell.dataset.shell}"]`);
+      const links = twin.querySelectorAll('nav a');
       shell.querySelectorAll('nav a').forEach((a, i) => {
         if (links[i].hasAttribute('aria-current')) a.setAttribute('aria-current', 'page');
         else a.removeAttribute('aria-current');
       });
-      fresh.querySelector('[data-shell]').replaceWith(shell);
+      twin.replaceWith(shell);
     }
     // Reuse the picture that is already on screen, so it never blinks.
     for (const [key, w] of was) {
